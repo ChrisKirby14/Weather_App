@@ -38,6 +38,10 @@
             <h3>Location Found: @Model.CurrentLocation.Location</h3>
             <p><strong>Latitude:</strong> @Model.CurrentLocation.Latitude</p>
             <p><strong>Longitude:</strong> @Model.CurrentLocation.Longitude</p>
+            @if (Model.LocalTime.HasValue)
+            {
+                <p><strong>Local Time:</strong> @Model.LocalTime.Value.ToString("dddd, MMMM d, yyyy - h:mm tt")</p>
+            }
 
             <a asp-page="/SevenDayPage/SevenDayForecast"
                asp-route-searchterm="@Model.SearchTerm"

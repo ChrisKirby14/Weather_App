@@ -148,5 +148,11 @@ namespace Weather_App
             }
         }
 
+        public static DateTimeOffset GetCityLocalTime(string timezoneString)
+        {
+            TimeZoneInfo cityTimeZone = GetCityTimeZone(timezoneString);
+            return TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, cityTimeZone);
+        }
+
     }
 }

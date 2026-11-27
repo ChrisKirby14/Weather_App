@@ -18,6 +18,12 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2>7-Day Forecast for @Model.CurrentLocation?.Location</h2>
+        @if (Model.LocalTime.HasValue)
+        {
+            <p class="text-muted mb-0">
+                <strong>Local Time:</strong> @Model.LocalTime.Value.ToString("dddd, MMMM d, yyyy - h:mm tt")
+            </p>
+        }
         
 
         <!-- Update this link on the 7-Day Forecast page -->

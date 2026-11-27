@@ -18,6 +18,7 @@ namespace Weather_App.Pages
         public MapImageViewModel? MapImages { get; set; }
         public List<WeatherForcastViewModel>? HourlyForecastList { get; set; }
         public List<DailyForecastViewModel>? DailyForecastList { get; set; }
+        public DateTimeOffset? LocalTime { get; set; }
 
         public string? RawWeatherJson { get; set; }
 
@@ -41,6 +42,9 @@ namespace Weather_App.Pages
             // 3. Go get the Met Office weather
             HourlyForecastList = await _apiKeys.GetHourlyForecastAsync(CurrentLocation);
             DailyForecastList = await _apiKeys.GetDailyForecastAsync(CurrentLocation);
+
+            //Get local time
+            LocalTime = WeatherParser.GetCityLocalTime(CurrentLocation.Timezone ?? "UTC");
 
             // FUTURE PHASES:
             // CurrentObservations = await GetObservationsAsync(CurrentLocation);

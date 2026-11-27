@@ -19,6 +19,8 @@ namespace Weather_App.Pages.SevenDayPage
 
         public WeatherLocation? CurrentLocation { get; set; }
 
+        public DateTimeOffset? LocalTime { get; set; }
+
         public SevenDayForecastModel(GetApiKeys apiKeys)
         {
             _apiKeys = apiKeys;
@@ -34,6 +36,9 @@ namespace Weather_App.Pages.SevenDayPage
             CurrentLocation = location;
 
             Forecasts = await _apiKeys.GetDailyForecastAsync(CurrentLocation);
+
+            //Get local time
+            LocalTime = WeatherParser.GetCityLocalTime(CurrentLocation.Timezone ?? "UTC");
 
             if (Forecasts != null && Forecasts.Any())
             {
