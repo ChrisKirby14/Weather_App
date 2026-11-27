@@ -21,6 +21,12 @@
             </select>
 
             <button class="btn btn-primary" type="submit">Search</button>
+            <a asp-page="/SevenDayPage/SevenDayForecast"
+               asp-route-searchterm="@Model.SearchTerm"
+               asp-route-daystodisplay="@Model.DaysToDisplay"
+               class="btn btn-primary px-4 shadow-sm">
+                View 7-Day Forecast
+            </a>
         </div>
     </form>
 
